@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Treasure Hunt - Question 10</title>
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -27,7 +27,7 @@
 
         <p id="message"></p>
 
-        <div id="successMessage" class="next-clue">
+        <div id="successMessage" class="next-clue" hidden>
             <h2>Correct Answer! 🎉</h2>
             <p>
                 I am the way out, not the way in.
@@ -46,12 +46,14 @@
 
             const message = document.getElementById("message");
             const successMessage = document.getElementById("successMessage");
+            const answerInput = document.getElementById("answer");
 
             if (answer === "diamond") {
                 message.textContent = "Correct! Well done!";
                 message.style.color = "green";
-                successMessage.style.display = "block";
-                document.getElementById("answer").disabled = true;
+
+                successMessage.hidden = false;
+                answerInput.disabled = true;
             } else {
                 message.textContent = "Incorrect answer. Try again!";
                 message.style.color = "red";
