@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Treasure Hunt - Question 2</title>
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -29,17 +29,17 @@
 
         <p id="feedback" aria-live="polite"></p>
 
-        <div class="next-clue" id="successMessage">
+        <div class="next-clue" id="successMessage" hidden>
 
             <h2>🎉 Correct Answer!</h2>
 
             <h3>Your Next Clue</h3>
 
             <p>
-               When the bell rings, I become a destination.
-When the lecture starts, I lose my population.
-I am not a playground, yet everyone rushes towards me.
-What am I?
+                When the bell rings, I become a destination.
+                When the lecture starts, I lose my population.
+                I am not a playground, yet everyone rushes towards me.
+                What am I?
             </p>
 
             <p><strong>Find QR 3 to continue your adventure!</strong></p>
@@ -61,6 +61,7 @@ What am I?
 
             const feedback = document.getElementById("feedback");
             const successMessage = document.getElementById("successMessage");
+            const answerInput = document.getElementById("answer");
 
             if (
                 userAnswer === "alexander graham bell" ||
@@ -70,14 +71,16 @@ What am I?
                 feedback.innerText = "Correct answer!";
                 feedback.className = "success";
 
-                successMessage.style.display = "block";
+                successMessage.hidden = false;
 
-                document.getElementById("answer").disabled = true;
+                answerInput.disabled = true;
 
             } else {
 
                 feedback.innerText = "Incorrect answer! Try again.";
                 feedback.className = "error";
+
+                successMessage.hidden = true;
 
             }
         }
