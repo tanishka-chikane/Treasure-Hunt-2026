@@ -4,12 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Treasure Hunt - Question 14</title>
-    <link rel="stylesheet" href="../style.css">
+
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="container">
+
         <div class="round-label">Round 3 - Hard</div>
+
         <h1>Treasure Hunt</h1>
 
         <p class="question-number">Question 14 of 15</p>
@@ -25,37 +28,48 @@
 
         <button onclick="checkAnswer()">Submit Answer</button>
 
-        <p id="message"></p>
+        <p id="message" aria-live="polite"></p>
 
-        <div id="successMessage" class="next-clue">
+        <div id="successMessage" class="next-clue" hidden>
+
             <h2>Correct Answer! 🎉</h2>
+
             <p>
-               I dance without feet,
-I sing without a voice.
-I rise towards the sky,
-Yet gravity makes my choice.
-Who am I?
+                I dance without feet,
+                I sing without a voice.
+                I rise towards the sky,
+                Yet gravity makes my choice.
+                Who am I?
             </p>
+
         </div>
+
     </div>
 
     <script>
         function checkAnswer() {
-            const answer = document.getElementById("answer").value
-                .trim()
-                .toLowerCase();
+
+            const answerInput = document.getElementById("answer");
+            const answer = answerInput.value.trim().toLowerCase();
 
             const message = document.getElementById("message");
             const successMessage = document.getElementById("successMessage");
 
             if (answer === "phoenix") {
-                message.textContent = "Correct! Well done!";
+
+                message.textContent = "Correct! Well done! 🎉";
                 message.style.color = "green";
-                successMessage.style.display = "block";
-                document.getElementById("answer").disabled = true;
+
+                successMessage.hidden = false;
+                answerInput.disabled = true;
+
             } else {
+
                 message.textContent = "Incorrect answer. Try again!";
                 message.style.color = "red";
+
+                successMessage.hidden = true;
+
             }
         }
     </script>
