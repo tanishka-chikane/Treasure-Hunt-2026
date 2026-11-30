@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Treasure Hunt - Question 1</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,21 +18,14 @@
 
         <h2>Who wrote the national anthem of India?</h2>
 
-        <input
-            type="text"
-            id="answer"
-            placeholder="Enter your answer"
-            autocomplete="off"
-        >
+        <input type="text" id="answer" placeholder="Enter your answer" autocomplete="off">
 
         <button onclick="checkAnswer()">Submit Answer</button>
 
         <p id="feedback" aria-live="polite"></p>
 
         <div class="next-clue" id="successMessage" hidden>
-
             <h2>🎉 Correct Answer!</h2>
-
             <h3>Your First Clue</h3>
 
             <p>
@@ -44,7 +36,6 @@
             </p>
 
             <p>Find QR 2 to continue your adventure.</p>
-
         </div>
 
         <div class="footer">
@@ -55,33 +46,25 @@
 
     <script>
         function checkAnswer() {
-
             const answerInput = document.getElementById("answer");
             const userAnswer = answerInput.value.trim().toLowerCase();
-
             const feedback = document.getElementById("feedback");
             const successMessage = document.getElementById("successMessage");
 
-            if (
-                userAnswer === "rabindranath tagore"
-            ) {
-
-                feedback.innerText = "Correct answer! 🎉";
+            if (userAnswer === "rabindranath tagore") {
+                feedback.innerText = "Correct answer!";
                 feedback.className = "success";
 
                 successMessage.hidden = false;
                 successMessage.style.display = "block";
 
                 answerInput.disabled = true;
-
             } else {
-
                 feedback.innerText = "Incorrect answer! Try again.";
                 feedback.className = "error";
 
                 successMessage.hidden = true;
                 successMessage.style.display = "none";
-
             }
         }
     </script>
