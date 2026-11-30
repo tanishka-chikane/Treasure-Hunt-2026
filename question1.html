@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Treasure Hunt - Question 1</title>
 
-    <!-- Correct CSS path -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -31,7 +30,6 @@
 
         <p id="feedback" aria-live="polite"></p>
 
-        <!-- Clue stays hidden until the correct answer -->
         <div class="next-clue" id="successMessage" hidden>
 
             <h2>🎉 Correct Answer!</h2>
@@ -59,16 +57,16 @@
         function checkAnswer() {
 
             const answerInput = document.getElementById("answer");
-
             const userAnswer = answerInput.value.trim().toLowerCase();
 
             const feedback = document.getElementById("feedback");
-
             const successMessage = document.getElementById("successMessage");
 
-            if (userAnswer === "rabindranath tagore") {
+            if (
+                userAnswer === "rabindranath tagore"
+            ) {
 
-                feedback.innerText = "Correct answer!";
+                feedback.innerText = "Correct answer! 🎉";
                 feedback.className = "success";
 
                 successMessage.hidden = false;
@@ -82,6 +80,7 @@
                 feedback.className = "error";
 
                 successMessage.hidden = true;
+                successMessage.style.display = "none";
 
             }
         }
