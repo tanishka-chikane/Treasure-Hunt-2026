@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Treasure Hunt - Question 5</title>
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -25,9 +25,9 @@
 
         <button onclick="checkAnswer()">Submit Answer</button>
 
-        <p id="message"></p>
+        <p id="message" aria-live="polite"></p>
 
-        <div id="successMessage" class="next-clue">
+        <div id="successMessage" class="next-clue" hidden>
             <h2>Correct Answer! 🎉</h2>
             <p>
                 I am covered in green, where players run and play.
@@ -45,6 +45,7 @@
 
             const message = document.getElementById("message");
             const successMessage = document.getElementById("successMessage");
+            const answerInput = document.getElementById("answer");
 
             const correctAnswers = [
                 "pratibha patil",
@@ -54,11 +55,12 @@
             if (correctAnswers.includes(answer)) {
                 message.textContent = "Correct! Well done!";
                 message.style.color = "green";
-                successMessage.style.display = "block";
-                document.getElementById("answer").disabled = true;
+                successMessage.hidden = false;
+                answerInput.disabled = true;
             } else {
                 message.textContent = "Incorrect answer. Try again!";
                 message.style.color = "red";
+                successMessage.hidden = true;
             }
         }
     </script>
