@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treasure Hunt - Question 7</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="round-label">ROUND 1 - EASY</div>
+
+        <h1>Treasure Hunt</h1>
+
+        <p class="question-number">QUESTION 7 OF 15</p>
+
+        <h2>What is the full form of AI?</h2>
+
+        <input type="text" id="answer"
+               placeholder="Enter your answer"
+               autocomplete="off">
+
+        <button onclick="checkAnswer()">Submit Answer</button>
+
+        <p id="feedback" aria-live="polite"></p>
+
+        <div class="next-clue" id="successMessage">
+            <h2>Round 1 Completed! 🎉</h2>
+            <p>Congratulations! You have successfully completed Round 1.</p>
+            <p> Visit to the desk for next round</p>
+        </div>
+
+        <div class="footer">
+            One step closer to the treasure!
+        </div>
+
+    </div>
+
+    <script>
+        function checkAnswer() {
+
+            const userAnswer = document.getElementById("answer")
+                .value.trim().toLowerCase();
+
+            const feedback = document.getElementById("feedback");
+            const successMessage = document.getElementById("successMessage");
+
+            if (
+                userAnswer === "artificial intelligence" ||
+                userAnswer === "ai"
+            ) {
+
+                feedback.innerText = "Correct answer!";
+                feedback.className = "success";
+
+                successMessage.style.display = "block";
+
+                document.getElementById("answer").disabled = true;
+
+            } else {
+
+                feedback.innerText = "Incorrect answer! Try again.";
+                feedback.className = "error";
+
+            }
+        }
+    </script>
+
+</body>
+</html>

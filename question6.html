@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treasure Hunt - Question 6</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="round-label">Round 1 - Easy</div>
+        <h1>Treasure Hunt</h1>
+
+        <p class="question-number">Question 6 of 15</p>
+
+        <h2>Which country is known as the Land of the Rising Sun?</h2>
+
+        <input
+            type="text"
+            id="answer"
+            placeholder="Enter your answer"
+            autocomplete="off"
+        >
+
+        <button onclick="checkAnswer()">Submit Answer</button>
+
+        <p id="message"></p>
+
+        <div id="successMessage" class="next-clue">
+            <h2>Correct Answer! 🎉</h2>
+            <p>
+                I have steps for seats and a stage ahead.
+                Students gather here for performances instead.
+                Events and celebrations bring me to life.
+                Which campus place am I?
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function checkAnswer() {
+            const answer = document.getElementById("answer").value
+                .trim()
+                .toLowerCase();
+
+            const message = document.getElementById("message");
+            const successMessage = document.getElementById("successMessage");
+
+            if (answer === "japan") {
+                message.textContent = "Correct! Well done!";
+                message.style.color = "green";
+                successMessage.style.display = "block";
+                document.getElementById("answer").disabled = true;
+            } else {
+                message.textContent = "Incorrect answer. Try again!";
+                message.style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>

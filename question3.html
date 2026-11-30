@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treasure Hunt - Question 3</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="round-label">Round 1 - Easy</div>
+        <h1>Treasure Hunt</h1>
+
+        <p class="question-number">Question 3 of 15</p>
+
+        <h2>Which gas do plants absorb from the atmosphere?</h2>
+
+        <input
+            type="text"
+            id="answer"
+            placeholder="Enter your answer"
+            autocomplete="off"
+        >
+
+        <button onclick="checkAnswer()">Submit Answer</button>
+
+        <p id="message"></p>
+
+        <div id="successMessage" class="next-clue">
+            <h2>Correct Answer! 🎉</h2>
+            <p>
+               I hold an ocean but am not the sea,
+I serve an entire world silently.
+I never drink, yet keep others alive,
+Search for me where stored waters survive.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function checkAnswer() {
+            const answer = document.getElementById("answer").value
+                .trim()
+                .toLowerCase();
+
+            const message = document.getElementById("message");
+            const successMessage = document.getElementById("successMessage");
+
+            if (answer === "carbon dioxide") {
+                message.textContent = "Correct! Well done!";
+                message.style.color = "green";
+                successMessage.style.display = "block";
+                document.getElementById("answer").disabled = true;
+            } else {
+                message.textContent = "Incorrect answer. Try again!";
+                message.style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>

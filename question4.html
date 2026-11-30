@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treasure Hunt - Question 4</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="round-label">Round 1 - Easy</div>
+        <h1>Treasure Hunt</h1>
+
+        <p class="question-number">Question 4 of 15</p>
+
+        <h2>Which is the smallest continent?</h2>
+
+        <input
+            type="text"
+            id="answer"
+            placeholder="Enter your answer"
+            autocomplete="off"
+        >
+
+        <button onclick="checkAnswer()">Submit Answer</button>
+
+        <p id="message"></p>
+
+        <div id="successMessage" class="next-clue">
+            <h2>Correct Answer! 🎉</h2>
+            <p>
+                Sports, activities and talents come together here.
+                Competitions and teamwork bring students near.
+                It is not a classroom, yet learning happens too.
+                Which campus place is waiting for you?
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function checkAnswer() {
+            const answer = document.getElementById("answer").value
+                .trim()
+                .toLowerCase();
+
+            const message = document.getElementById("message");
+            const successMessage = document.getElementById("successMessage");
+
+            if (answer === "australia") {
+                message.textContent = "Correct! Well done!";
+                message.style.color = "green";
+                successMessage.style.display = "block";
+                document.getElementById("answer").disabled = true;
+            } else {
+                message.textContent = "Incorrect answer. Try again!";
+                message.style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>

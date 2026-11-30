@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treasure Hunt - Question 1</title>
+
+    <!-- Correct CSS path -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="round-label">ROUND 1 - EASY</div>
+
+        <h1>Treasure Hunt</h1>
+
+        <p class="question-number">QUESTION 1 OF 15</p>
+
+        <h2>Who wrote the national anthem of India?</h2>
+
+        <input
+            type="text"
+            id="answer"
+            placeholder="Enter your answer"
+            autocomplete="off"
+        >
+
+        <button onclick="checkAnswer()">Submit Answer</button>
+
+        <p id="feedback" aria-live="polite"></p>
+
+        <!-- Clue stays hidden until the correct answer -->
+        <div class="next-clue" id="successMessage" hidden>
+
+            <h2>🎉 Correct Answer!</h2>
+
+            <h3>Your First Clue</h3>
+
+            <p>
+                Pens, pencils, erasers and more,
+                You will find me in a useful store.
+                I help students write, draw and create.
+                Can you find this place? Don't be late!
+            </p>
+
+            <p>Find QR 2 to continue your adventure.</p>
+
+        </div>
+
+        <div class="footer">
+            Think carefully. Every answer brings you closer to the treasure!
+        </div>
+
+    </div>
+
+    <script>
+        function checkAnswer() {
+
+            const answerInput = document.getElementById("answer");
+
+            const userAnswer = answerInput.value.trim().toLowerCase();
+
+            const feedback = document.getElementById("feedback");
+
+            const successMessage = document.getElementById("successMessage");
+
+            if (userAnswer === "rabindranath tagore") {
+
+                feedback.innerText = "Correct answer!";
+                feedback.className = "success";
+
+                successMessage.hidden = false;
+                successMessage.style.display = "block";
+
+                answerInput.disabled = true;
+
+            } else {
+
+                feedback.innerText = "Incorrect answer! Try again.";
+                feedback.className = "error";
+
+                successMessage.hidden = true;
+
+            }
+        }
+    </script>
+
+</body>
+</html>
