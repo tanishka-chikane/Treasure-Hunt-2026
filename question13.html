@@ -4,12 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Treasure Hunt - Question 13</title>
-    <link rel="stylesheet" href="../style.css">
+
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="container">
+
         <div class="round-label">Round 3 - Hard</div>
+
         <h1>Treasure Hunt</h1>
 
         <p class="question-number">Question 13 of 15</p>
@@ -25,36 +28,51 @@
 
         <button onclick="checkAnswer()">Submit Answer</button>
 
-        <p id="message"></p>
+        <p id="message" aria-live="polite"></p>
 
-        <div id="successMessage" class="next-clue">
+        <div id="successMessage" class="next-clue" hidden>
+
             <h2>Correct Answer! 🎉</h2>
+
             <p>
-              Every journey begins where paths unite,
-Where strangers enter and seek the light.
-Before the mysteries come alive,
-Find the place where all must arrive.
+                Every journey begins where paths unite,
+                Where strangers enter and seek the light.
+                Before the mysteries come alive,
+                Find the place where all must arrive.
             </p>
+
         </div>
+
     </div>
 
     <script>
         function checkAnswer() {
-            const answer = document.getElementById("answer").value
-                .trim()
-                .toLowerCase();
+
+            const answerInput = document.getElementById("answer");
+
+            const answer = answerInput.value.trim().toLowerCase();
 
             const message = document.getElementById("message");
             const successMessage = document.getElementById("successMessage");
 
             if (answer === "goa") {
-                message.textContent = "Correct! Well done!";
+
+                message.textContent = "Correct! Well done! 🎉";
                 message.style.color = "green";
+
+                successMessage.hidden = false;
                 successMessage.style.display = "block";
-                document.getElementById("answer").disabled = true;
+
+                answerInput.disabled = true;
+
             } else {
+
                 message.textContent = "Incorrect answer. Try again!";
                 message.style.color = "red";
+
+                successMessage.hidden = true;
+                successMessage.style.display = "none";
+
             }
         }
     </script>
